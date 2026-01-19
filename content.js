@@ -9,7 +9,7 @@
   let isPopupVisible = false;
   let isTriggerVisible = false;
   let currentSelectedText = '';
-  let popupOpacity = 0.9; // 默认90%不透明度
+  let popupOpacity = 1.0; // 默认90%不透明度
   let hoverTimer = null; // 悬停计时器
 
   // 多语言文本
@@ -144,7 +144,7 @@
   // 加载透明度设置（返回Promise以便等待完成）
   function loadOpacitySetting() {
     return new Promise((resolve) => {
-      chrome.storage.sync.get({ popupOpacity: 0.9 }, (items) => {
+      chrome.storage.sync.get({ popupOpacity: 1.0 }, (items) => {
         popupOpacity = items.popupOpacity;
         resolve(popupOpacity);
       });
@@ -177,7 +177,7 @@
     function triggerTranslation() {
       if (currentSelectedText && isTriggerVisible) {
         const rect = icon.getBoundingClientRect();
-        showPopup(rect.left + window.scrollX, rect.bottom + window.scrollY + 5, currentSelectedText);
+        showPopup(rect.left + window.scrollX+10, rect.top + window.scrollY + 10, currentSelectedText);
         hideTriggerIcon();
       }
     }
@@ -274,7 +274,7 @@
     const padding = 5;
 
     let left = x + padding;
-    let top = y + padding;
+    let top = y + padding + 10;
 
     if (left + iconSize > window.innerWidth + window.scrollX) {
       left = x - iconSize - padding;
